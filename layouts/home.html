@@ -29,6 +29,21 @@
 </section>
 {{- end }}
 
+{{- with site.Data.projects }}
+<section id="projects" class="section wrap">
+  <div class="section-head"><h2>{{ i18n "projects" }}</h2><span class="count">{{ printf "%02d" (len .) }}</span></div>
+  <ul class="projects">
+    {{- range . }}
+    <li>
+      <a class="name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+      <span class="what">{{ with .kind }}<span class="kind">{{ index . site.Language.Lang | default .en }}</span>{{ end }}{{ (index . site.Language.Lang | default .en) | safeHTML }}</span>
+      <span class="more"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .link_label | default "Visit" }} ↗</a></span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
 {{- with $posts }}
 <section id="writing" class="section wrap">
   <div class="section-head"><h2>{{ i18n "writing" }}</h2><span class="count">{{ printf "%02d" (len $posts) }}</span></div>
