@@ -3,8 +3,9 @@
   <div class="wrap">
     <a class="wordmark" href="{{ $home }}">{{ site.Home.Title }}<span class="slash">/ {{ i18n "notes" }}</span></a>
     <nav class="nav" aria-label="Primary">
-      {{- if where site.RegularPages "Section" "posts" }}<a href="{{ $home }}#writing">{{ i18n "writing" }}</a>{{ end }}
+      {{- if site.Data.news }}<a class="hide-sm" href="{{ $home }}#news">{{ i18n "news" }}</a>{{ end }}
       {{- if site.Data.projects }}<a class="hide-sm" href="{{ $home }}#projects">{{ i18n "projects" }}</a>{{ end }}
+      {{- if where site.RegularPages "Section" "posts" }}<a href="{{ $home }}#writing">{{ i18n "writing" }}</a>{{ end }}
       <a class="hide-sm" href="{{ $home }}#publications">{{ i18n "publications" }}</a>
       <a class="hide-sm" href="{{ site.Params.cv | relURL }}" target="_blank" rel="noopener">{{ i18n "cv" }}</a>
       {{- $switched := false }}
