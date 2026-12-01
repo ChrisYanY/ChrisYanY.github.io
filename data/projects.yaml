@@ -2,8 +2,5 @@
 - name: MarketPulse
   url: https://quant.chrisyany.com
   link_label: quant.chrisyany.com
-  kind:
-    en: Side project
-    zh: 个人项目
   en: 'Quantitative research on US AI, tech and semiconductor stocks: daily factor-model signals, Sharpe-optimized portfolios, and a quant morning brief.'
   zh: '美股 AI、科技与半导体板块的量化研究引擎：每日因子模型信号、按 Sharpe 优化的组合，以及量化晨报。'
