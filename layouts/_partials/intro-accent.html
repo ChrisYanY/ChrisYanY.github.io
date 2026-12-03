@@ -36,10 +36,13 @@
   let qx = CX + (R() - 0.5) * 120, qy = CY + (R() - 0.5) * 80, vx = Math.cos(hd) * SPEED, vy = Math.sin(hd) * SPEED;
 
   const ripples = [];
-  let T = 0, last = performance.now(), running = true;
+  let T = 0, last = performance.now(), running = true, raf = 0;
   const frame = now => {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+    // rAF timestamps can precede `last` right after a resume; a negative dt would NaN the sqrt below
+    const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now);
+    if (dt === 0) { raf = requestAnimationFrame(frame); return; }
+    T += dt;
 
     // floater: near-constant speed; heading turns via a smooth random process (OU on turn rate),
     // gently steered back once it drifts toward the edge; velocity lags a little so turns stay soft
@@ -133,15 +136,19 @@
       rp.n.setAttribute('r', (rp.p.r + 2 + k * 8).toFixed(1)); rp.n.setAttribute('opacity', (0.45 * (1 - k)).toFixed(2));
     }
 
+    // safety net: if anything ever goes non-finite, re-seed the floater instead of freezing
+    if (!Number.isFinite(qx + qy + vx + vy + hd + om)) {
+      om = 0; hd = R() * Math.PI * 2; qx = CX; qy = CY; vx = Math.cos(hd) * SPEED; vy = Math.sin(hd) * SPEED;
+    }
     q.setAttribute('cx', qx.toFixed(1)); q.setAttribute('cy', qy.toFixed(1));
     ring.setAttribute('cx', qx.toFixed(1)); ring.setAttribute('cy', qy.toFixed(1));
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   };
-  const start = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
-  const stop = () => { running = false; };
+  const start = () => { if (!running) { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !document.hidden ? start() : stop(); }).observe(svg);
   document.addEventListener('visibilitychange', () => { visible && !document.hidden ? start() : stop(); });
-  requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 })();
 </script>
