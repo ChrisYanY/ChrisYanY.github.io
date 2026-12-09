@@ -24,6 +24,8 @@ date: "2027-08-01"
 publishDate: "2026-11-15"
 publication: "Proceedings of the 33rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '27), Applied Data Science Track"
 venue_short: "KDD"
+arxiv: "2612.10396"
+doi: "10.1145/3862868.3871487"
 featured: true
 links:
   - type: pdf
